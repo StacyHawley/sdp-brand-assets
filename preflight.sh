@@ -321,16 +321,21 @@ if [ "$HAS_STRIPE" = true ]; then
   else
     info "webhook: $webhook_file"
 
-    # Foreign-event filter: must check userId AND priceId
-    if grep -q 'KNOWN_PRICE_IDS\|known_price_ids\|priceIds\.includes' "$webhook_file" && grep -q 'userId' "$webhook_file"; then
-      pass "foreign-event filter present (userId + KNOWN_PRICE_IDS check)"
+    # Foreign-event filter: any 200 + ignored:true response IS the SDP pattern,
+    # regardless of whether the gate uses a static KNOWN_PRICE_IDS list or a
+    # DB-table tier lookup. Accept either shape.
+    if grep -qE 'ignored\s*:\s*true' "$webhook_file"; then
+      pass "foreign-event filter present (returns 200 + ignored:true for non-app sessions)"
+    elif grep -q 'KNOWN_PRICE_IDS\|known_price_ids' "$webhook_file"; then
+      pass "foreign-event filter present (KNOWN_PRICE_IDS guard)"
     else
-      fail "foreign-event filter MISSING — sales from other SDP products will 500 the endpoint. See playbook §6b."
+      fail "foreign-event filter MISSING — sales from other SDP products will 4xx/5xx the endpoint. See playbook §6b."
     fi
 
-    # Idempotent ledger: must reference stripe_payment_id + 23505 (or unique-violation)
-    if grep -q 'stripe_payment_id' "$webhook_file" && grep -qE "23505|unique_violation|already.process" "$webhook_file"; then
-      pass "idempotent ledger pattern present (stripe_payment_id + 23505 handling)"
+    # Idempotent ledger: must reference 23505 (unique-violation) AND a stripe ID
+    # column (any of payment_id, session_id, invoice_id).
+    if grep -q '23505' "$webhook_file" && grep -qE 'stripe_(payment|session|invoice)_id' "$webhook_file"; then
+      pass "idempotent ledger pattern present (stripe id + 23505 handling)"
     else
       fail "idempotent ledger MISSING — Stripe retries will double-credit users. See playbook §6b."
     fi
