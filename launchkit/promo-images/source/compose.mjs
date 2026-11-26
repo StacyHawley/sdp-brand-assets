@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
 
-const require = createRequire("/Users/stacy/sdp-video/package.json");
+const require = createRequire("/Users/stacy/Stacys Digital Playground/Social and Video/sdp-video/package.json");
 const { chromium } = require("playwright");
 
 const DIR = path.dirname(new URL(import.meta.url).pathname);
@@ -13,8 +13,8 @@ fs.mkdirSync(FINAL, { recursive: true });
 
 const img = (f) => "data:image/png;base64," + fs.readFileSync(f).toString("base64");
 const S = (n) => img(path.join(SHOTS, n + ".png"));
-const ICON = img("/Users/stacy/sdp-brand-assets/launchkit/launchkit-logo-final/PNG/icon-fullcolor-transparent.png");
-const LOCKUP = img("/Users/stacy/sdp-brand-assets/launchkit/launchkit-logo-final/PNG/primary-dark-transparent.png");
+const ICON = img("/Users/stacy/Stacys Digital Playground/Social and Video/sdp-brand-assets/launchkit/launchkit-logo-final/PNG/icon-fullcolor-transparent.png");
+const LOCKUP = img("/Users/stacy/Stacys Digital Playground/Social and Video/sdp-brand-assets/launchkit/launchkit-logo-final/PNG/primary-dark-transparent.png");
 
 const BASE_CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@600;700;800;900&display=swap');

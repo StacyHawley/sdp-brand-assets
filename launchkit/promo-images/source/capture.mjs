@@ -5,10 +5,10 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 
-const require = createRequire("/Users/stacy/sdp-video/package.json");
+const require = createRequire("/Users/stacy/Stacys Digital Playground/Social and Video/sdp-video/package.json");
 const { chromium } = require("playwright");
 
-const OUT_DIR = "/Users/stacy/launchkit-app/out";
+const OUT_DIR = "/Users/stacy/Stacys Digital Playground/LaunchKit/launchkit-app/out";
 const SHOTS = path.join(path.dirname(new URL(import.meta.url).pathname), "shots");
 fs.mkdirSync(SHOTS, { recursive: true });
 

@@ -4,15 +4,15 @@
 # Usage (run from the consuming app's repo root):
 #   curl -sSL https://raw.githubusercontent.com/StacyHawley/sdp-brand-assets/main/sync.sh | bash
 #
-# Or, if sdp-brand-assets is cloned locally at ~/sdp-brand-assets:
-#   bash ~/sdp-brand-assets/sync.sh
+# Or, if sdp-brand-assets is cloned locally at ~/Stacys Digital Playground/Social and Video/sdp-brand-assets:
+#   bash ~/Stacys Digital Playground/Social and Video/sdp-brand-assets/sync.sh
 #
 # Copies logo.svg and all favicons into ./public/, and writes tokens to ./app/lib/brand.ts.
 
 set -euo pipefail
 
 REPO_RAW="https://raw.githubusercontent.com/StacyHawley/sdp-brand-assets/main"
-LOCAL_DIR="${SDP_BRAND_ASSETS_DIR:-$HOME/sdp-brand-assets}"
+LOCAL_DIR="${SDP_BRAND_ASSETS_DIR:-$HOME/Stacys Digital Playground/Social and Video/sdp-brand-assets}"
 
 mkdir -p public app/lib
 

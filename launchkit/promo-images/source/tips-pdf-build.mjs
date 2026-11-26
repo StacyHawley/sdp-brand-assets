@@ -4,13 +4,13 @@ import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
 
-const require = createRequire("/Users/stacy/sdp-video/package.json");
+const require = createRequire("/Users/stacy/Stacys Digital Playground/Social and Video/sdp-video/package.json");
 const { chromium } = require("playwright");
 const { PDFDocument } = await import("pdf-lib");
 
 const DIR = path.dirname(new URL(import.meta.url).pathname);
 const SRC = "/Volumes/D/Chrome Downloads/100_Business_Tips_LaunchKit--3--2026-03-06-02-23-29.pdf";
-const OUT = "/Users/stacy/sdp-brand-assets/launchkit/100_Business_Tips_LaunchKit.pdf";
+const OUT = "/Users/stacy/Stacys Digital Playground/Social and Video/sdp-brand-assets/launchkit/100_Business_Tips_LaunchKit.pdf";
 
 // Letter size, matched to the original: near-black body, pink rule, dark footer band.
 const html = `<!doctype html><html><head><style>

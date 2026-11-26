@@ -2,7 +2,7 @@
 # preflight.sh — automated subset of the SDP Phase 8 launch verification checklist.
 #
 # Usage (run from the consuming app's repo root):
-#   bash ~/sdp-brand-assets/preflight.sh
+#   bash ~/Stacys Digital Playground/Social and Video/sdp-brand-assets/preflight.sh
 #
 # Or if sdp-brand-assets isn't cloned locally:
 #   curl -sSL https://raw.githubusercontent.com/StacyHawley/sdp-brand-assets/main/preflight.sh | bash
@@ -13,7 +13,7 @@
 #
 # What it does NOT cover: visual UI checks, real-device PWA install, live
 # Stripe test purchases, email deliverability, dashboard-only items. Those
-# stay manual — see Phase 8 in ~/playbooks/NEW_APP_PLAYBOOK.md.
+# stay manual — see Phase 8 in ~/Stacys Digital Playground/Business/playbooks/NEW_APP_PLAYBOOK.md.
 #
 # Exit code: 0 if all checks pass (warnings OK), 1 if any FAIL.
 
@@ -32,7 +32,7 @@ PASSED=0; FAILED=0; WARNED=0
 FAILURES=()
 WARNINGS=()
 
-SDP_DIR="${SDP_BRAND_ASSETS_DIR:-$HOME/sdp-brand-assets}"
+SDP_DIR="${SDP_BRAND_ASSETS_DIR:-$HOME/Stacys Digital Playground/Social and Video/sdp-brand-assets}"
 
 # ── helpers ────────────────────────────────────────────────────────────
 pass() { echo -e "  ${PASS_C}PASS${RESET}  $1"; PASSED=$((PASSED+1)); }
@@ -448,7 +448,7 @@ fi
 echo ""
 echo "Reminder: this script covers ~35 of Phase 8's ~60 items. Visual/UI/external"
 echo "dashboard items (real-device PWA install, live Stripe purchase, email"
-echo "deliverability, etc.) still need manual checks. See ~/playbooks/NEW_APP_PLAYBOOK.md §8."
+echo "deliverability, etc.) still need manual checks. See ~/Stacys Digital Playground/Business/playbooks/NEW_APP_PLAYBOOK.md §8."
 
 if [ $FAILED -gt 0 ]; then
   exit 1

@@ -12,7 +12,7 @@ When any of these change, update here first, commit, push, then `sync.sh` in eac
 
 ## How apps consume this
 
-Clone this repo to `~/sdp-brand-assets` on every dev machine:
+Clone this repo to `~/Stacys Digital Playground/Social and Video/sdp-brand-assets` on every dev machine:
 
 ```bash
 cd ~
@@ -22,7 +22,7 @@ git clone git@github.com:StacyHawley/sdp-brand-assets.git
 Then in each consuming app's repo root:
 
 ```bash
-bash ~/sdp-brand-assets/sync.sh
+bash ~/Stacys Digital Playground/Social and Video/sdp-brand-assets/sync.sh
 ```
 
 This copies `logo.svg` and favicons into `public/`, and writes `tokens.ts` to `app/lib/brand.ts`.
@@ -30,9 +30,9 @@ This copies `logo.svg` and favicons into `public/`, and writes `tokens.ts` to `a
 To pull updates:
 
 ```bash
-cd ~/sdp-brand-assets && git pull
+cd ~/Stacys Digital Playground/Social and Video/sdp-brand-assets && git pull
 # then in each consuming app:
-bash ~/sdp-brand-assets/sync.sh
+bash ~/Stacys Digital Playground/Social and Video/sdp-brand-assets/sync.sh
 ```
 
 ## Updating the logo
