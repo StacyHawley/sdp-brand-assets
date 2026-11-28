@@ -66,7 +66,7 @@ def render(slides, out_dir):
                 y += gap
             small = font("Regular", 28)
             last = i == len(slides)
-            d.text((PAD, H - foot), "@stacysdigitalplayground", font=small, fill=COLORS["gray"], anchor="ls")
+            d.text((PAD, H - foot), "@stacysplaybook", font=small, fill=COLORS["gray"], anchor="ls")
             d.text((W - PAD - right, H - foot), f"{i}/{len(slides)}" + ("" if last else "  swipe >"),
                    font=small, fill=COLORS["gray" if last else "pink"], anchor="rs")
             img.save(f"{out_dir}/{size}/slide-{i}.png", optimize=True)
